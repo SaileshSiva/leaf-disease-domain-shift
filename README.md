@@ -30,6 +30,7 @@ Neither dataset is committed to this repository.
 | Model | Weights | Source |
 |---|---|---|
 | EfficientNet-B0 (Tan and Le, 2019) | ImageNet-1K, `EfficientNet_B0_Weights.IMAGENET1K_V1` | [torchvision](https://pytorch.org/vision/stable/models/efficientnet.html); downloaded on first use (20.5 MB) |
+| ResNet-50 (He, Zhang, Ren and Sun, 2016) | ImageNet-1K, `ResNet50_Weights.IMAGENET1K_V1` | [torchvision](https://pytorch.org/vision/stable/models/resnet.html); downloaded on first use (97.8 MB) |
 
 ## Methods from other work
 

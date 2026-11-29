@@ -20,7 +20,7 @@ import numpy as np
 import torch
 from sklearn.metrics import f1_score
 from torch import nn
-from torchvision.models import EfficientNet_B0_Weights, efficientnet_b0
+from torchvision.models import EfficientNet_B0_Weights, ResNet50_Weights, efficientnet_b0, resnet50
 
 from leafshift import augment
 from leafshift.data import CachedSplit, make_loader
@@ -50,13 +50,21 @@ def build_model(m: dict, n_classes: int) -> tuple[nn.Module, str, str]:
         architecture = (f"{len(m['channels'])} conv blocks {m['channels']}, global average pool, "
                         f"dropout {m['dropout']}, linear")
         return model, "Baseline B: small CNN from scratch", architecture
+    init = "ImageNet weights" if m["pretrained"] else "from scratch"
+    backbone = "frozen backbone" if m["freeze_backbone"] else "all layers trained"
+    if m["type"] == "resnet50":
+        model = resnet50(weights=ResNet50_Weights.IMAGENET1K_V1 if m["pretrained"] else None)
+        model.fc = nn.Sequential(nn.Dropout(m["dropout"]), nn.Linear(model.fc.in_features, n_classes))
+        if m["freeze_backbone"]:
+            model.requires_grad_(False)
+            model.fc.requires_grad_(True)
+        architecture = f"torchvision resnet50, head: dropout {m['dropout']}, linear to {n_classes}"
+        return model, f"ResNet-50, {init}, {backbone}", architecture
     model = efficientnet_b0(weights=EfficientNet_B0_Weights.IMAGENET1K_V1 if m["pretrained"] else None)
     model.classifier = nn.Sequential(nn.Dropout(m["dropout"], inplace=True),
                                      nn.Linear(model.classifier[1].in_features, n_classes))
     if m["freeze_backbone"]:
         model.features.requires_grad_(False)
-    init = "ImageNet weights" if m["pretrained"] else "from scratch"
-    backbone = "frozen backbone" if m["freeze_backbone"] else "all layers trained"
     architecture = f"torchvision efficientnet_b0, head: dropout {m['dropout']}, linear to {n_classes}"
     return model, f"EfficientNet-B0, {init}, {backbone}", architecture
 

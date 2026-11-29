@@ -26,6 +26,7 @@ MODELS = {
     "effnet_b0": {"type": str, "pretrained": bool, "freeze_backbone": bool, "dropout": NUMBER, "lr": NUMBER,
                   "weight_decay": NUMBER, "batch_size": int, "max_epochs": int, "patience": int},
 }
+MODELS["resnet50"] = MODELS["effnet_b0"]
 # Optional section: absent means no augmentation. CNN models only.
 AUGMENT = {"crop_scale": [NUMBER], "crop_ratio": [NUMBER], "hflip": NUMBER, "vflip": NUMBER,
            "rotation": NUMBER, "brightness": NUMBER, "contrast": NUMBER, "saturation": NUMBER, "hue": NUMBER,

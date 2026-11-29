@@ -1,0 +1,70 @@
+run folder: results/runs/resnet50_finetune_seed1_20261129-233031
+ResNet-50, ImageNet weights, all layers trained
+device mps, 23,528,522 parameters (23,528,522 trained), train 11944, val 2561
+augmentation: none
+
+epoch  train loss  val macro F1  seconds
+    1      0.2127        0.9908      291  *
+    2      0.0221        0.9901      290
+    3      0.0134        0.9932      291  *
+    4      0.0196        0.9791      295
+    5      0.0220        0.9707      300
+    6      0.0159        0.9955      300  *
+    7      0.0061        0.9966      297  *
+    8      0.0056        0.9908      302
+    9      0.0100        0.9937      289
+   10      0.0049        0.9916      289
+   11      0.0103        0.9887      290
+   12      0.0110        0.9981      290  *
+   13      0.0078        0.9911      290
+   14      0.0071        0.9880      294
+   15      0.0203        0.9910      292
+   16      0.0038        0.9933      291
+   17      0.0122        0.9919      294
+no improvement for 5 epochs; stopping
+best epoch 12, val macro F1 0.9981
+
+                        accuracy  macro F1
+test                      0.9977    0.9980
+field_test                0.2612    0.1559
+gap (lab - field)         0.7364    0.8421
+
+floors: chance 0.10; always 'Tomato___Tomato_Yellow_Leaf_Curl_Virus' test 0.3139, field_test 0.0815
+
+per-class accuracy
+  Potato___Early_blight                    lab 1.000   field 0.269
+  Potato___Late_blight                     lab 0.993   field 0.000
+  Tomato___Bacterial_spot                  lab 0.991   field 0.022
+  Tomato___Early_blight                    lab 0.993   field 0.237
+  Tomato___Late_blight                     lab 1.000   field 0.614
+  Tomato___Leaf_Mold                       lab 1.000   field 0.000
+  Tomato___Septoria_leaf_spot              lab 0.996   field 0.514
+  Tomato___Tomato_Yellow_Leaf_Curl_Virus   lab 1.000   field 0.388
+  Tomato___Tomato_mosaic_virus             lab 1.000   field 0.000
+  Tomato___healthy                         lab 1.000   field 0.000
+
+confusion matrix, test (rows = true class, columns = predicted)
+                  0     1     2     3     4     5     6     7     8     9
+0 P:Early_blig  150     0     0     0     0     0     0     0     0     0
+1 P:Late_bligh    0   149     0     0     1     0     0     0     0     0
+2 T:Bacterial_    0     0   316     0     0     0     0     3     0     0
+3 T:Early_blig    0     0     0   149     0     0     1     0     0     0
+4 T:Late_bligh    0     0     0     0   285     0     0     0     0     0
+5 T:Leaf_Mold     0     0     0     0     0   143     0     0     0     0
+6 T:Septoria_l    0     0     1     0     0     0   265     0     0     0
+7 T:Tomato_Yel    0     0     0     0     0     0     0   804     0     0
+8 T:Tomato_mos    0     0     0     0     0     0     0     0    56     0
+9 T:healthy       0     0     0     0     0     0     0     0     0   238
+
+confusion matrix, field_test (rows = true class, columns = predicted)
+                  0     1     2     3     4     5     6     7     8     9
+0 P:Early_blig   14     0     2     4    13     0     8    11     0     0
+1 P:Late_bligh   10     0     0     5    49     0     6     7     0     0
+2 T:Bacterial_    6     0     1     6     8     0    14    10     0     0
+3 T:Early_blig    6     0     0    14     9     0    20    10     0     0
+4 T:Late_bligh    4     1     0     7    54     1     8    13     0     0
+5 T:Leaf_Mold     4     1     0     1    34     0     7    11     0     0
+6 T:Septoria_l   15     0     3     8    12     0    55    14     0     0
+7 T:Tomato_Yel    5     0     0     2     7     0    15    19     0     1
+8 T:Tomato_mos    4     0     0     3     8     0     2    14     0     0
+9 T:healthy       2     0     2     3    21     0     0     7     0     0

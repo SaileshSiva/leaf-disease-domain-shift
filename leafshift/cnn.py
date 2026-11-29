@@ -2,6 +2,7 @@
 
     python scripts/train.py configs/baseline_b.toml          # small CNN from scratch
     python scripts/train.py configs/effnet_b0_frozen.toml    # EfficientNet-B0 (torchvision)
+    python scripts/train.py configs/resnet50_finetune.toml   # ResNet-50 (torchvision)
 
 A frozen backbone gets no gradient and stays in eval mode while the head
 trains, so its BatchNorm statistics keep their ImageNet values. The test sets

@@ -80,23 +80,38 @@ class _Tee:
 
 
 def find_source_run(name: str, seed: int, runs_dir: Path = RUNS_DIR) -> dict:
-    """The one committed, finished run of config `name` with this seed, and its checkpoint."""
+    """The committed, finished run of config `name` with this seed, and its checkpoint.
+
+    Checkpoints are not committed, so in a fresh clone the committed run has no best.pt.
+    Then exactly one finished, uncommitted rerun with a best.pt is used instead.
+    """
     committed = set(_git("ls-files", str(runs_dir)).splitlines())
-    matches = []
+    committed_runs, reruns = [], []
     for run_json in sorted(runs_dir.glob(f"{name}_seed{seed}_*/run.json")):
         info = json.loads(run_json.read_text())
-        if (info["name"] == name and info["seed"] == seed and info["status"] == "finished"
-                and str(run_json.relative_to(REPO_ROOT)) in committed):
-            matches.append((run_json.parent, info))
-    if len(matches) != 1:
+        if info["name"] == name and info["seed"] == seed and info["status"] == "finished":
+            if str(run_json.relative_to(REPO_ROOT)) in committed:
+                committed_runs.append((run_json.parent, info))
+            elif (run_json.parent / "best.pt").exists():
+                reruns.append((run_json.parent, info))
+    if len(committed_runs) != 1:
         raise FileNotFoundError(f"expected one committed, finished run of {name} with seed {seed}; "
-                                f"found {len(matches)}")
-    run_dir, info = matches[0]
+                                f"found {len(committed_runs)}")
+    is_committed = True
+    run_dir, info = committed_runs[0]
+    if not (run_dir / "best.pt").exists():
+        if not reruns:
+            raise FileNotFoundError(f"{run_dir / 'best.pt'} is missing and no local rerun has one; "
+                                    f"run `python scripts/train.py configs/{name}.toml --seed {seed}`")
+        if len(reruns) > 1:
+            raise FileNotFoundError(f"{run_dir / 'best.pt'} is missing and {len(reruns)} local reruns "
+                                    f"have one; keep only one")
+        is_committed = False
+        run_dir, info = reruns[0]
     checkpoint = run_dir / "best.pt"
-    if not checkpoint.exists():
-        raise FileNotFoundError(f"{checkpoint} is missing; rerun {name} with seed {seed} to recreate it")
-    return {"run": str(run_dir.relative_to(REPO_ROOT)), "git_commit": info["git_commit"],
-            "checkpoint": checkpoint, "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest()}
+    return {"run": str(run_dir.relative_to(REPO_ROOT)), "committed": is_committed,
+            "git_commit": info["git_commit"], "checkpoint": checkpoint,
+            "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest()}
 
 
 @contextmanager

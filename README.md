@@ -44,6 +44,15 @@ pip install -r requirements.txt
 pip install -e .   # makes the leafshift package importable from scripts and notebooks
 ```
 
+## Inference app
+
+```bash
+python scripts/app.py                 # local web page at http://127.0.0.1:7860
+python scripts/predict.py photo.jpg   # the same from the command line; writes photo_gradcam.png
+```
+
+Upload a leaf photo and get the three most likely classes and a Grad-CAM overlay for the top one. It uses seed 0 of the field fine-tuned EfficientNet-B0 and the same preprocessing as the test images, and needs that run's local `best.pt` (checkpoints are not committed). It only knows the 10 tomato and potato classes, so any other photo is forced into one of them. The page is built with [Gradio](https://www.gradio.app/) and runs locally only.
+
 ## Architecture
 
 ![Pipeline: data preparation, training and evaluation, reporting](docs/architecture.png)

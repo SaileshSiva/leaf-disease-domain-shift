@@ -46,7 +46,7 @@ flowchart LR
         ev --> rundir[("results/runs/name_seedN_time/<br/>config.toml · log.txt<br/>run.json · metrics.json<br/>best.pt, not committed")]
     end
 
-    subgraph S3["3 · Reporting"]
+    subgraph S3["3 · Reporting and inference"]
         direction TB
         runs[("results/runs/")] --> summ["summarise_results.py"]
         runs --> plot["plot_results.py"]
@@ -55,6 +55,9 @@ flowchart LR
         summ --> resmd[("results/results.md<br/>results/runs.csv")]
         plot --> figs[("results/figures/<br/>name_confusion, name_per_class")]
         gc --> gcfig[("results/figures/<br/>gradcam_field.png")]
+        photo[/"a new leaf photo"/]:::manual --> app["predict.py · app.py (Gradio, local)<br/>same preprocessing as build_cache.py<br/>seed-0 field fine-tune best.pt"]
+        runs --> app
+        app --> out["top 3 classes<br/>+ Grad-CAM overlay"]
     end
 
     S1 == "data/cache/" ==> S2

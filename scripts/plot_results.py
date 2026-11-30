@@ -1,6 +1,7 @@
 """Draw the report figures for one run.
 
     python scripts/plot_results.py results/runs/baseline_a_seed0_<timestamp>
+    python scripts/plot_results.py results/runs/<run> --title "Short name, seed 0"
 
 Reads the run's metrics.json and writes results/figures/<name>_confusion.png
 and <name>_per_class.png, where <name> is the config name. A later run of the
@@ -103,13 +104,14 @@ def per_class_figure(results: dict, classes: list[str], title: str, out: Path) -
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("run_dir", type=Path)
+    parser.add_argument("--title", help="figure title; defaults to the run's model description")
     args = parser.parse_args()
 
     data = json.loads((args.run_dir / "metrics.json").read_text())
     name = json.loads((args.run_dir / "run.json").read_text())["name"]
     results = data["results"]
     classes = list(results["test"]["per_class_accuracy"])
-    title = data["model"].split(":")[0]
+    title = args.title or data["model"].split(":")[0]
     FIGURES.mkdir(parents=True, exist_ok=True)
 
     for kind, draw in (("confusion", confusion_figure), ("per_class", per_class_figure)):

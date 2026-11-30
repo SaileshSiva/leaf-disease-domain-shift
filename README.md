@@ -38,11 +38,32 @@ Neither dataset is committed to this repository.
 
 ## Setup
 
+Needs Python 3.10 or later (developed on 3.12.15). On macOS, `/usr/bin/python3` is 3.9 and too old; use e.g. Homebrew's `python3.12`.
+
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .   # makes the leafshift package importable from scripts and notebooks
 ```
+
+## Reproduce
+
+From a fresh clone, in this order. Data needs about 4.3 GB of disk (1.8 GB raw, 2.5 GB cache). Times are from an Apple M5 laptop (PyTorch on MPS).
+
+```bash
+python scripts/download_data.py                 # PlantVillage (colour) and PlantDoc into data/raw/, ~9 min
+python scripts/audit_data.py                    # prints the audit tables; writes data/audit/images.csv for the next step
+python scripts/make_splits.py                   # data/splits/; add --check to confirm it regenerates identically
+python scripts/build_cache.py                   # preprocessed 224 px images in data/cache/, ~20 s
+python scripts/train.py configs/baseline_a.toml                          # Baseline A, ~35 s
+python scripts/train.py configs/effnet_b0_finetune_aug.toml --seed 0     # source for the field fine-tune, ~50 min
+python scripts/train.py configs/effnet_b0_field_finetune.toml --seed 0   # headline row, ~4 min
+```
+
+- `data/splits/splits.csv` should have SHA-256 `68f6de92…`, the `splits_csv_sha256` recorded in every committed `run.json`.
+- Each training command writes a new folder in `results/runs/`; compare its `metrics.json` with the committed folder of the same name and seed.
+- The field fine-tune starts from the source run's `best.pt`. Checkpoints are not committed, so in a fresh clone it uses the local rerun instead, and records that in `metrics.json` (`field_finetune.committed: false`).
+- Every other config in `configs/` runs the same way, with `--seed 0`, `1` or `2`.
 
 ## Inference app
 
@@ -51,7 +72,7 @@ python scripts/app.py                 # local web page at http://127.0.0.1:7860
 python scripts/predict.py photo.jpg   # the same from the command line; writes photo_gradcam.png
 ```
 
-Upload a leaf photo and get the three most likely classes and a Grad-CAM overlay for the top one. It uses seed 0 of the field fine-tuned EfficientNet-B0 and the same preprocessing as the test images, and needs that run's local `best.pt` (checkpoints are not committed). It only knows the 10 tomato and potato classes, so any other photo is forced into one of them. The page is built with [Gradio](https://www.gradio.app/) and runs locally only.
+Upload a leaf photo and get the three most likely classes and a Grad-CAM overlay for the top one. It uses seed 0 of the field fine-tuned EfficientNet-B0 and the same preprocessing as the test images, and needs that run's `best.pt`. Checkpoints are not committed, so in a fresh clone run the last two training commands under [Reproduce](#reproduce) first. It only knows the 10 tomato and potato classes, so any other photo is forced into one of them. The page is built with [Gradio](https://www.gradio.app/) and runs locally only.
 
 ## Architecture
 

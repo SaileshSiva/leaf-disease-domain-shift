@@ -31,10 +31,13 @@ Floors: chance 10%; always predicting the largest training class (Tomato Yellow 
 |  | off | 99.8 ± 0.1 | 23.6 ± 0.5 | 0.145 ± 0.008 | 76.2 ± 0.5 |  | |  |
 | 3. Freezing (lr 1e-4) | frozen | 96.2 ± 0.1 | 27.6 ± 0.2 | 0.198 ± 0.001 | 68.6 ± 0.3 | +4.0 | +0.052 | -7.6 |
 |  | fine-tuned | 99.8 ± 0.1 | 23.6 ± 0.5 | 0.145 ± 0.008 | 76.2 ± 0.5 |  | |  |
+| 4. Resolution (augmented) | 224 px | 99.9 ± 0.1 | 30.3 ± 1.2 | 0.228 ± 0.016 | 69.5 ± 1.2 | +3.1 | +0.035 | -2.8 |
+|  | 160 px | 99.6 ± 0.0 | 27.3 ± 0.4 | 0.193 ± 0.003 | 72.3 ± 0.4 |  | |  |
 | Architecture | ResNet-50 | 99.7 ± 0.0 | 24.0 ± 2.6 | 0.152 ± 0.013 | 75.7 ± 2.6 | +0.4 | +0.007 | -0.5 |
 |  | EfficientNet-B0 | 99.8 ± 0.1 | 23.6 ± 0.5 | 0.145 ± 0.008 | 76.2 ± 0.5 |  | |  |
 
 - Ablation 3: the frozen arm stopped at the 30-epoch cap with validation F1 still rising, so it may be under-trained.
+- Ablation 4: the same images and settings, cached at 160 px instead of 224 px, so the random crops are 160 px too.
 - Architecture: not a single change; each model keeps its own torchvision head (dropout 0.0 for ResNet-50, 0.2 for EfficientNet-B0). All other settings are copied from EfficientNet-B0 untuned, and ResNet-50's field accuracy varies far more across seeds.
 
 ## Table 3: field accuracy per class (%)
@@ -79,3 +82,6 @@ The field fine-tune keeps its last epoch (fixed 20 epochs, no selection); Baseli
 | `resnet50_finetune` | 0 | 99.7 | 21.1 | 0.137 | 16 | 21 | `62df271` |
 | `resnet50_finetune` | 1 | 99.8 | 26.1 | 0.156 | 12 | 17 | `62df271` |
 | `resnet50_finetune` | 2 | 99.7 | 24.8 | 0.162 | 10 | 15 | `62df271` |
+| `effnet_b0_finetune_aug_160` | 0 | 99.6 | 26.8 | 0.194 | 20 | 25 | `87e1b54` |
+| `effnet_b0_finetune_aug_160` | 1 | 99.6 | 27.5 | 0.196 | 14 | 19 | `87e1b54` |
+| `effnet_b0_finetune_aug_160` | 2 | 99.6 | 27.6 | 0.190 | 13 | 18 | `87e1b54` |

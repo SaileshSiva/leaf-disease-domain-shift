@@ -29,6 +29,7 @@ LABELS = {
     "effnet_b0_scratch": "EfficientNet-B0 from scratch",
     "effnet_b0_frozen_lr1e4": "EfficientNet-B0 frozen, lr 1e-4",
     "resnet50_finetune": "ResNet-50 fine-tuned",
+    "effnet_b0_finetune_aug_160": "+ augmentation, 160 px",
 }
 LADDER = ["baseline_a", "baseline_b", "effnet_b0_frozen", "effnet_b0_finetune",
           "effnet_b0_finetune_aug", "effnet_b0_field_finetune"]
@@ -36,6 +37,7 @@ ABLATIONS = [
     ("1. Pre-training", "effnet_b0_finetune", "effnet_b0_scratch", "pretrained", "from scratch"),
     ("2. Augmentation", "effnet_b0_finetune_aug", "effnet_b0_finetune", "on", "off"),
     ("3. Freezing (lr 1e-4)", "effnet_b0_frozen_lr1e4", "effnet_b0_finetune", "frozen", "fine-tuned"),
+    ("4. Resolution (augmented)", "effnet_b0_finetune_aug", "effnet_b0_finetune_aug_160", "224 px", "160 px"),
     ("Architecture", "resnet50_finetune", "effnet_b0_finetune", "ResNet-50", "EfficientNet-B0"),
 ]
 PER_CLASS = ["baseline_a", "effnet_b0_frozen", "effnet_b0_finetune_aug", "effnet_b0_field_finetune"]
@@ -217,6 +219,8 @@ def main() -> None:
         "",
         "- Ablation 3: the frozen arm stopped at the 30-epoch cap with validation F1 still rising, so it may be "
         "under-trained.",
+        "- Ablation 4: the same images and settings, cached at 160 px instead of 224 px, so the random crops are "
+        "160 px too.",
         "- Architecture: not a single change; each model keeps its own torchvision head "
         "(dropout 0.0 for ResNet-50, 0.2 for EfficientNet-B0). All other settings are copied from "
         "EfficientNet-B0 untuned, and ResNet-50's field accuracy varies far more across seeds.",

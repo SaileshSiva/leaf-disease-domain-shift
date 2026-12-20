@@ -13,8 +13,8 @@ This project measures that lab-to-field gap on a fixed set of tomato and potato 
 | | |
 |---|---|
 | Submission 01 — Project Definition | Submitted ([document](reports/Submission_01_Project_Definition.pdf)) |
-| Submission 02 — Technical Checkpoint | In progress |
-| Submission 03 — Final Submission | Not started |
+| Submission 02 — Technical Checkpoint | Submitted |
+| Submission 03 — Final Submission | In progress |
 
 ## Data
 
@@ -63,7 +63,7 @@ python scripts/train.py configs/effnet_b0_field_finetune.toml --seed 0   # headl
 - `data/splits/splits.csv` should have SHA-256 `68f6de92…`, the `splits_csv_sha256` recorded in every committed `run.json`.
 - Each training command writes a new folder in `results/runs/`; compare its `metrics.json` with the committed folder of the same name and seed.
 - The field fine-tune starts from the source run's `best.pt`. Checkpoints are not committed, so in a fresh clone it uses the local rerun instead, and records that in `metrics.json` (`field_finetune.committed: false`).
-- Every other config in `configs/` runs the same way, with `--seed 0`, `1` or `2`.
+- Every other config in `configs/` runs the same way, with `--seed 0`, `1` or `2`. `effnet_b0_finetune_aug_160.toml` (Ablation 4) first needs `python scripts/build_cache.py --size 160`, which writes `data/cache_160/` (1.3 GB, ~25 s).
 
 ## Inference app
 
@@ -100,6 +100,7 @@ Ablations, change in field accuracy (first arm minus second, mean over 3 seeds):
 - ImageNet pre-training vs from scratch: +10.8 points
 - Augmentation on vs off: +6.7 points
 - Frozen backbone vs fine-tuned, both lr 1e-4: +4.0 points
+- 224 px vs 160 px input, both augmented: +3.1 points
 - ResNet-50 vs EfficientNet-B0 (second architecture, not an ablation): +0.4 points, within ResNet-50's seed SD of 2.6
 
 Full tables, caveats and per-class results: [results/results.md](results/results.md). Figures: [results/figures/](results/figures/). Regenerate the tables with `python scripts/summarise_results.py`.

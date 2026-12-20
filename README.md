@@ -35,6 +35,7 @@ Neither dataset is committed to this repository.
 ## Methods from other work
 
 - **Grad-CAM** (`leafshift/gradcam.py`, `scripts/gradcam_overlays.py`): Selvaraju, Cogswell, Das, Vedantam, Parikh and Batra (2020), *Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization*, International Journal of Computer Vision 128(2), 336–359, doi:10.1007/s11263-019-01228-7.
+- **Expected calibration error and reliability diagrams** (`scripts/calibration.py`, 15 equal-width bins): Guo, Pleiss, Sun and Weinberger (2017), *On Calibration of Modern Neural Networks*, Proceedings of the 34th International Conference on Machine Learning, PMLR 70:1321–1330.
 
 ## Setup
 

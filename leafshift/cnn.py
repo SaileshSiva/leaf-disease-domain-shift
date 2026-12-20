@@ -24,7 +24,7 @@ from torch import nn
 from torchvision.models import EfficientNet_B0_Weights, ResNet50_Weights, efficientnet_b0, resnet50
 
 from leafshift import augment
-from leafshift.data import CachedSplit, make_loader
+from leafshift.data import DEFAULT_SIZE, CachedSplit, cache_dir_for, load_cache_meta, make_loader
 from leafshift.evaluate import EVAL_SPLITS, evaluate
 from leafshift.run import find_source_run
 
@@ -110,11 +110,16 @@ def train_and_evaluate(cfg: dict, classes: list[str], run_dir: Path) -> dict:
     seed, m = cfg["seed"], cfg["model"]
     device = pick_device()
 
+    size = cfg.get("image_size", DEFAULT_SIZE)
+    cache_dir = cache_dir_for(size)
+    if load_cache_meta(cache_dir)["size"] != size:
+        raise ValueError(f"{cache_dir} does not hold {size} px images")
     aug, ff = cfg.get("augment"), cfg.get("field_finetune")
-    transform = augment.build_transform(aug) if aug else None
+    transform = augment.build_transform(aug, cache_dir) if aug else None
     train_split = "field_finetune" if ff else "train"
-    train = make_loader(train_split, batch_size=m["batch_size"], shuffle=True, seed=seed, transform=transform)
-    others = {s: make_loader(s, batch_size=m["batch_size"]) for s in ("val", *EVAL_SPLITS)}
+    train = make_loader(train_split, batch_size=m["batch_size"], shuffle=True, seed=seed, transform=transform,
+                        cache_dir=cache_dir)
+    others = {s: make_loader(s, batch_size=m["batch_size"], cache_dir=cache_dir) for s in ("val", *EVAL_SPLITS)}
     y_val = others["val"].dataset.labels
 
     model, description, architecture = build_model(m, len(classes))
@@ -132,6 +137,7 @@ def train_and_evaluate(cfg: dict, classes: list[str], run_dir: Path) -> dict:
     loss_fn = nn.CrossEntropyLoss()
     print(f"{description}\ndevice {device}, {n_params:,} parameters ({n_trainable:,} trained), "
           f"{train_split} {len(train.dataset)}, val {len(y_val)}")
+    print(f"image size: {size} px, from data/{cache_dir.name}/")
     print(f"augmentation: {augment.describe(aug) if aug else 'none'}")
 
     history, best = [], {"val_macro_f1": -1.0}
@@ -165,7 +171,7 @@ def train_and_evaluate(cfg: dict, classes: list[str], run_dir: Path) -> dict:
 
     y_true = {s: others[s].dataset.labels for s in EVAL_SPLITS}
     y_pred = {s: predict(model, others[s], device) for s in EVAL_SPLITS}
-    y_lab_train = CachedSplit("train").labels if ff else train.dataset.labels
+    y_lab_train = CachedSplit("train", cache_dir=cache_dir).labels if ff else train.dataset.labels
     extra = {"field_finetune": {"source": ff["source"], **source}} if ff else {}
     return {
         "model": description,
@@ -174,6 +180,7 @@ def train_and_evaluate(cfg: dict, classes: list[str], run_dir: Path) -> dict:
         "trainable_parameters": n_trainable,
         "device": str(device),
         "seed": seed,
+        "image_size": size,
         "augmentation": aug,
         "history": history,
         "best_epoch": best["epoch"],

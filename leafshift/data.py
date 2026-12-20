@@ -2,6 +2,7 @@
 
 The cache is built by scripts/build_cache.py: one uint8 array per split,
 shape (N, 224, 224, 3), with a CSV index giving each row's path, class and label.
+A cache at another size lives in data/cache_<size>/ (see cache_dir_for).
 
     from leafshift.data import make_loader
     loader = make_loader("train", batch_size=64)
@@ -32,12 +33,18 @@ from torch.utils.data import DataLoader, Dataset
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = REPO_ROOT / "data" / "cache"
+DEFAULT_SIZE = 224
 SPLITS = ("train", "val", "test", "field_finetune", "field_test")
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
 _MEAN = torch.tensor(IMAGENET_MEAN).view(3, 1, 1)
 _STD = torch.tensor(IMAGENET_STD).view(3, 1, 1)
+
+
+def cache_dir_for(size: int) -> Path:
+    """data/cache/ for the default size, so existing runs and the app are unchanged."""
+    return CACHE_DIR if size == DEFAULT_SIZE else REPO_ROOT / "data" / f"cache_{size}"
 
 
 def load_cache_meta(cache_dir: Path = CACHE_DIR) -> dict:

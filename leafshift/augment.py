@@ -5,13 +5,15 @@ Rotation corners and erased patches take the cache's padding colour.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 from torchvision.transforms import v2
 
-from leafshift.data import load_cache_meta
+from leafshift.data import CACHE_DIR, load_cache_meta
 
 
-def build_transform(a: dict) -> v2.Compose:
-    meta = load_cache_meta()
+def build_transform(a: dict, cache_dir: Path = CACHE_DIR) -> v2.Compose:
+    meta = load_cache_meta(cache_dir)
     fill = list(meta["pad_colour"])
     return v2.Compose([
         v2.RandomResizedCrop(meta["size"], scale=tuple(a["crop_scale"]), ratio=tuple(a["crop_ratio"]),

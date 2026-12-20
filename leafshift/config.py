@@ -34,7 +34,8 @@ AUGMENT = {"crop_scale": [NUMBER], "crop_ratio": [NUMBER], "hflip": NUMBER, "vfl
 # Optional section: continue from another run's best.pt, training on the field_finetune slice
 # for exactly max_epochs and keeping the last epoch, so `patience` is not allowed.
 FIELD_FINETUNE = {"source": str}
-OPTIONAL = ("augment", "field_finetune")
+# Optional top-level key: absent means the default 224 px cache. CNN models only.
+OPTIONAL = ("augment", "field_finetune", "image_size")
 
 
 class ConfigError(ValueError):
@@ -85,7 +86,16 @@ def load_config(path: str | Path) -> dict:
         raise ConfigError(f"{path.name}: model: freeze_backbone = true needs pretrained = true")
     if "augment" in cfg:
         _check_augment(cfg["augment"], model_type, f"{path.name}: augment")
+    if "image_size" in cfg:
+        _check_image_size(cfg["image_size"], model_type, f"{path.name}: image_size")
     return {"name": path.stem, **cfg}
+
+
+def _check_image_size(size, model_type: str, where: str) -> None:
+    if model_type == "svm":
+        raise ConfigError(f"{where}: the svm model always reads the default cache")
+    if not _type_ok(size, int) or size < 32:
+        raise ConfigError(f"{where}: {size!r} is not an integer of at least 32")
 
 
 def _check_augment(a, model_type: str, where: str) -> None:

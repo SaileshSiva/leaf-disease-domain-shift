@@ -37,7 +37,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from leafshift.data import REPO_ROOT, load_cache_meta
+from leafshift.data import DEFAULT_SIZE, REPO_ROOT, cache_dir_for, load_cache_meta
 
 RUNS_DIR = REPO_ROOT / "results" / "runs"
 PACKAGES = ("numpy", "pandas", "Pillow", "scikit-learn", "torch", "torchvision")
@@ -126,7 +126,7 @@ def start_run(cfg: dict, config_path: str | Path, runs_dir: Path = RUNS_DIR):
         "started": started.isoformat(timespec="seconds"),
         "git_commit": _git("rev-parse", "HEAD"),
         "git_uncommitted_changes": bool(_git("status", "--porcelain", "--untracked-files=no")),
-        "splits_csv_sha256": load_cache_meta()["splits_csv_sha256"],
+        "splits_csv_sha256": load_cache_meta(cache_dir_for(cfg.get("image_size", DEFAULT_SIZE)))["splits_csv_sha256"],
         "python": platform.python_version(),
         "platform": platform.platform(),
         "versions": {p: version(p) for p in PACKAGES},

@@ -41,6 +41,7 @@ ABLATIONS = [
     ("Architecture", "resnet50_finetune", "effnet_b0_finetune", "ResNet-50", "EfficientNet-B0"),
 ]
 PER_CLASS = ["baseline_a", "effnet_b0_frozen", "effnet_b0_finetune_aug", "effnet_b0_field_finetune"]
+FINAL_MODEL = "effnet_b0_field_finetune"
 SEEDS_EXPECTED = {"baseline_a": [0]}
 
 
@@ -73,6 +74,7 @@ def load_runs() -> dict[str, list[dict]]:
             "floors": metrics["floors"],
             "n": (res["test"]["n"], res["field_test"]["n"]),
             "field_class_n": [sum(row) for row in field_counts],
+            "field_cm": field_counts,
         })
     for name, runs in by_config.items():
         seeds = sorted(r["seed"] for r in runs)
@@ -170,6 +172,32 @@ def per_class_table(by_config: dict) -> list[str]:
     return lines
 
 
+def error_table(by_config: dict) -> list[str]:
+    """Final model, field test: per-class precision, recall and F1 (mean over seeds), and each class's
+    most frequent wrong prediction, counted over all seeds."""
+    runs = by_config[FINAL_MODEL]
+    classes = list(runs[0]["per_class"])
+    k = len(classes)
+    lines = ["| True class | Photos | Precision | Recall | F1 | Most frequent wrong prediction (share of the class) |",
+             "|---|---|---|---|---|---|"]
+    for i, c in enumerate(classes):
+        prec, rec, f1s = [], [], []
+        for r in runs:
+            cm = r["field_cm"]
+            tp, row_n, col_n = cm[i][i], sum(cm[i]), sum(cm[j][i] for j in range(k))
+            p = tp / col_n if col_n else 0.0
+            q = tp / row_n
+            prec.append(p)
+            rec.append(q)
+            f1s.append(2 * p * q / (p + q) if p + q else 0.0)
+        wrong = [sum(r["field_cm"][i][j] for r in runs) if j != i else -1 for j in range(k)]
+        j = max(range(k), key=wrong.__getitem__)
+        total = sum(sum(r["field_cm"][i]) for r in runs)
+        lines.append(f"| {short(c)} | {sum(runs[0]['field_cm'][i])} | {f1(prec)} | {f1(rec)} | {f1(f1s)} "
+                     f"| {short(classes[j])} ({wrong[j] / total:.0%}) |")
+    return lines
+
+
 def run_rows(by_config: dict) -> list[dict]:
     order = LADDER + [n for n in LABELS if n not in LADDER]
     return [r for name in order for r in by_config[name]]
@@ -242,6 +270,14 @@ def main() -> None:
         "`metrics.json`, which is where this table reads it.",
         "",
         *every_run_table(by_config),
+        "",
+        "## Table 5: field errors of the final model",
+        "",
+        "Final model (EfficientNet-B0 with field fine-tune, 100 photos), PlantDoc field test. "
+        "Precision, recall and F1 are means ± SD over seeds 0–2; "
+        "recall is the per-class accuracy of Table 3. The wrong-prediction share is counted over all three seeds.",
+        "",
+        *error_table(by_config),
         "",
     ]
     OUT_MD.write_text("\n".join(md))

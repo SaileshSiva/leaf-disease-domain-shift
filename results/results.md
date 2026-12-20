@@ -85,3 +85,20 @@ The field fine-tune keeps its last epoch (fixed 20 epochs, no selection); Baseli
 | `effnet_b0_finetune_aug_160` | 0 | 99.6 | 26.8 | 0.194 | 20 | 25 | `87e1b54` |
 | `effnet_b0_finetune_aug_160` | 1 | 99.6 | 27.5 | 0.196 | 14 | 19 | `87e1b54` |
 | `effnet_b0_finetune_aug_160` | 2 | 99.6 | 27.6 | 0.190 | 13 | 18 | `87e1b54` |
+
+## Table 5: field errors of the final model
+
+Final model (EfficientNet-B0 with field fine-tune, 100 photos), PlantDoc field test. Precision, recall and F1 are means ± SD over seeds 0–2; recall is the per-class accuracy of Table 3. The wrong-prediction share is counted over all three seeds.
+
+| True class | Photos | Precision | Recall | F1 | Most frequent wrong prediction (share of the class) |
+|---|---|---|---|---|---|
+| Potato early blight | 52 | 0.451 ± 0.033 | 0.404 ± 0.019 | 0.426 ± 0.020 | Tomato healthy (14%) |
+| Potato late blight | 77 | 0.518 ± 0.033 | 0.368 ± 0.040 | 0.430 ± 0.038 | Tomato late blight (26%) |
+| Tomato bacterial spot | 45 | 0.111 ± 0.068 | 0.126 ± 0.090 | 0.117 ± 0.076 | Tomato septoria leaf spot (22%) |
+| Tomato early blight | 59 | 0.352 ± 0.016 | 0.305 ± 0.034 | 0.327 ± 0.026 | Tomato late blight (15%) |
+| Tomato late blight | 88 | 0.425 ± 0.027 | 0.451 ± 0.017 | 0.437 ± 0.010 | Potato late blight (19%) |
+| Tomato leaf mold | 58 | 0.532 ± 0.028 | 0.443 ± 0.010 | 0.483 ± 0.011 | Tomato healthy (17%) |
+| Tomato septoria leaf spot | 107 | 0.567 ± 0.007 | 0.265 ± 0.060 | 0.358 ± 0.058 | Tomato bacterial spot (18%) |
+| Tomato yellow leaf curl virus | 49 | 0.549 ± 0.048 | 0.735 ± 0.089 | 0.624 ± 0.015 | Tomato healthy (17%) |
+| Tomato mosaic virus | 31 | 0.388 ± 0.066 | 0.247 ± 0.067 | 0.296 ± 0.043 | Tomato healthy (32%) |
+| Tomato healthy | 35 | 0.222 ± 0.021 | 0.752 ± 0.072 | 0.342 ± 0.020 | Tomato yellow leaf curl virus (10%) |

@@ -1,0 +1,73 @@
+run folder: results/runs/effnet_b0_finetune_aug_160_seed1_20261220-120116
+EfficientNet-B0, ImageNet weights, all layers trained
+device mps, 4,020,358 parameters (4,020,358 trained), train 11944, val 2561
+image size: 160 px, from data/cache_160/
+augmentation: crop scale [0.5, 1.0], flips h0.5/v0.5, rotation ±30°, jitter b0.3/c0.3/s0.3/h0.02, erasing p0.25
+
+epoch  train loss  val macro F1  seconds
+    1      0.8626        0.9400      104  *
+    2      0.1831        0.9710      103  *
+    3      0.1074        0.9879      101  *
+    4      0.0854        0.9886      101  *
+    5      0.0652        0.9923      101  *
+    6      0.0566        0.9928      101  *
+    7      0.0507        0.9953      101  *
+    8      0.0467        0.9970      102  *
+    9      0.0443        0.9971      103  *
+   10      0.0402        0.9963      102
+   11      0.0266        0.9954      101
+   12      0.0281        0.9974      101  *
+   13      0.0304        0.9966      101
+   14      0.0275        0.9983      101  *
+   15      0.0236        0.9977      103
+   16      0.0241        0.9952      103
+   17      0.0237        0.9960      103
+   18      0.0197        0.9978      102
+   19      0.0218        0.9973      101
+no improvement for 5 epochs; stopping
+best epoch 14, val macro F1 0.9983
+
+                        accuracy  macro F1
+test                      0.9961    0.9954
+field_test                0.2745    0.1960
+gap (lab - field)         0.7216    0.7995
+
+floors: chance 0.10; always 'Tomato___Tomato_Yellow_Leaf_Curl_Virus' test 0.3139, field_test 0.0815
+
+per-class accuracy
+  Potato___Early_blight                    lab 1.000   field 0.500
+  Potato___Late_blight                     lab 0.993   field 0.117
+  Tomato___Bacterial_spot                  lab 1.000   field 0.067
+  Tomato___Early_blight                    lab 0.967   field 0.525
+  Tomato___Late_blight                     lab 1.000   field 0.693
+  Tomato___Leaf_Mold                       lab 0.993   field 0.017
+  Tomato___Septoria_leaf_spot              lab 0.992   field 0.224
+  Tomato___Tomato_Yellow_Leaf_Curl_Virus   lab 0.999   field 0.184
+  Tomato___Tomato_mosaic_virus             lab 1.000   field 0.032
+  Tomato___healthy                         lab 1.000   field 0.000
+
+confusion matrix, test (rows = true class, columns = predicted)
+                  0     1     2     3     4     5     6     7     8     9
+0 P:Early_blig  150     0     0     0     0     0     0     0     0     0
+1 P:Late_bligh    0   149     0     0     1     0     0     0     0     0
+2 T:Bacterial_    0     0   319     0     0     0     0     0     0     0
+3 T:Early_blig    0     0     0   145     5     0     0     0     0     0
+4 T:Late_bligh    0     0     0     0   285     0     0     0     0     0
+5 T:Leaf_Mold     0     0     0     0     0   142     1     0     0     0
+6 T:Septoria_l    0     0     0     0     1     0   264     0     0     1
+7 T:Tomato_Yel    0     0     1     0     0     0     0   803     0     0
+8 T:Tomato_mos    0     0     0     0     0     0     0     0    56     0
+9 T:healthy       0     0     0     0     0     0     0     0     0   238
+
+confusion matrix, field_test (rows = true class, columns = predicted)
+                  0     1     2     3     4     5     6     7     8     9
+0 P:Early_blig   26     0     1     6    16     0     3     0     0     0
+1 P:Late_bligh   16     9     0    16    32     1     3     0     0     0
+2 T:Bacterial_   12     0     3    15     5     1     8     1     0     0
+3 T:Early_blig    5     0     5    31    14     0     4     0     0     0
+4 T:Late_bligh    5     6     0    12    61     2     1     0     0     1
+5 T:Leaf_Mold    11     1     2     3    28     1     7     4     0     1
+6 T:Septoria_l   20     0    10    31    19     0    24     2     0     1
+7 T:Tomato_Yel   15     0     4     5     3     1     8     9     1     3
+8 T:Tomato_mos    7     0     0     7    10     2     2     1     1     1
+9 T:healthy       4     0     1     2    17     0    10     0     1     0

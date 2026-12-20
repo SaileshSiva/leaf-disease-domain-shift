@@ -1,0 +1,79 @@
+run folder: results/runs/effnet_b0_finetune_aug_160_seed0_20261220-105357
+EfficientNet-B0, ImageNet weights, all layers trained
+device mps, 4,020,358 parameters (4,020,358 trained), train 11944, val 2561
+image size: 160 px, from data/cache_160/
+augmentation: crop scale [0.5, 1.0], flips h0.5/v0.5, rotation ±30°, jitter b0.3/c0.3/s0.3/h0.02, erasing p0.25
+
+epoch  train loss  val macro F1  seconds
+    1      0.9096        0.9273      104  *
+    2      0.1874        0.9689      104  *
+    3      0.1188        0.9727      102  *
+    4      0.0874        0.9855      102  *
+    5      0.0660        0.9900      105  *
+    6      0.0592        0.9894      103
+    7      0.0523        0.9956      103  *
+    8      0.0481        0.9932      102
+    9      0.0404        0.9960      102  *
+   10      0.0363        0.9956      102
+   11      0.0383        0.9987      105  *
+   12      0.0291        0.9981      103
+   13      0.0253        0.9976      102
+   14      0.0290        0.9976      101
+   15      0.0277        0.9980      101
+   16      0.0230        0.9988      101  *
+   17      0.0203        0.9982      101
+   18      0.0227        0.9990      102  *
+   19      0.0207        0.9974      101
+   20      0.0214        0.9992      102  *
+   21      0.0193        0.9968      111
+   22      0.0170        0.9986      105
+   23      0.0200        0.9987      104
+   24      0.0168        0.9975      101
+   25      0.0150        0.9984      101
+no improvement for 5 epochs; stopping
+best epoch 20, val macro F1 0.9992
+
+                        accuracy  macro F1
+test                      0.9965    0.9960
+field_test                0.2679    0.1939
+gap (lab - field)         0.7286    0.8021
+
+floors: chance 0.10; always 'Tomato___Tomato_Yellow_Leaf_Curl_Virus' test 0.3139, field_test 0.0815
+
+per-class accuracy
+  Potato___Early_blight                    lab 1.000   field 0.500
+  Potato___Late_blight                     lab 0.993   field 0.117
+  Tomato___Bacterial_spot                  lab 1.000   field 0.000
+  Tomato___Early_blight                    lab 0.987   field 0.763
+  Tomato___Late_blight                     lab 0.993   field 0.545
+  Tomato___Leaf_Mold                       lab 0.993   field 0.069
+  Tomato___Septoria_leaf_spot              lab 0.992   field 0.178
+  Tomato___Tomato_Yellow_Leaf_Curl_Virus   lab 0.999   field 0.163
+  Tomato___Tomato_mosaic_virus             lab 1.000   field 0.065
+  Tomato___healthy                         lab 1.000   field 0.000
+
+confusion matrix, test (rows = true class, columns = predicted)
+                  0     1     2     3     4     5     6     7     8     9
+0 P:Early_blig  150     0     0     0     0     0     0     0     0     0
+1 P:Late_bligh    0   149     0     0     1     0     0     0     0     0
+2 T:Bacterial_    0     0   319     0     0     0     0     0     0     0
+3 T:Early_blig    0     0     0   148     2     0     0     0     0     0
+4 T:Late_bligh    0     1     1     0   283     0     0     0     0     0
+5 T:Leaf_Mold     0     0     1     0     0   142     0     0     0     0
+6 T:Septoria_l    0     0     0     1     1     0   264     0     0     0
+7 T:Tomato_Yel    0     0     1     0     0     0     0   803     0     0
+8 T:Tomato_mos    0     0     0     0     0     0     0     0    56     0
+9 T:healthy       0     0     0     0     0     0     0     0     0   238
+
+confusion matrix, field_test (rows = true class, columns = predicted)
+                  0     1     2     3     4     5     6     7     8     9
+0 P:Early_blig   26     1     1    17     6     0     1     0     0     0
+1 P:Late_bligh   25     9     0    15    26     1     1     0     0     0
+2 T:Bacterial_    8     0     0    24     6     1     5     1     0     0
+3 T:Early_blig    5     0     0    45     7     0     2     0     0     0
+4 T:Late_bligh    8     1     0    30    48     0     0     0     0     1
+5 T:Leaf_Mold     9     1     0     9    27     4     6     1     0     1
+6 T:Septoria_l   18     0     2    56    11     0    19     1     0     0
+7 T:Tomato_Yel   10     0     0    12     3     0    13     8     3     0
+8 T:Tomato_mos    3     0     0    11     8     3     3     1     2     0
+9 T:healthy       7     0     0     6    20     0     2     0     0     0

@@ -1,0 +1,480 @@
+{
+  "model": "EfficientNet-B0, ImageNet weights, all layers trained",
+  "architecture": "torchvision efficientnet_b0, head: dropout 0.2, linear to 10",
+  "parameters": 4020358,
+  "trainable_parameters": 4020358,
+  "device": "mps",
+  "seed": 0,
+  "image_size": 160,
+  "augmentation": {
+    "crop_scale": [
+      0.5,
+      1.0
+    ],
+    "crop_ratio": [
+      0.75,
+      1.3333
+    ],
+    "hflip": 0.5,
+    "vflip": 0.5,
+    "rotation": 30,
+    "brightness": 0.3,
+    "contrast": 0.3,
+    "saturation": 0.3,
+    "hue": 0.02,
+    "erase_p": 0.25,
+    "erase_scale": [
+      0.02,
+      0.33
+    ],
+    "erase_ratio": [
+      0.3,
+      3.3
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9095891514482389,
+      "val_macro_f1": 0.9273455055551917,
+      "seconds": 104.09551137500011
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.18741903846805238,
+      "val_macro_f1": 0.9689402147774402,
+      "seconds": 103.53883670799996
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.11877432652192074,
+      "val_macro_f1": 0.9726756034184032,
+      "seconds": 101.96263891600029
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.08735625895971591,
+      "val_macro_f1": 0.9854549265725219,
+      "seconds": 101.88162162499975
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.06601152720761953,
+      "val_macro_f1": 0.9899609566820272,
+      "seconds": 104.83815362500036
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0592107853645737,
+      "val_macro_f1": 0.9893823443794132,
+      "seconds": 103.18956912500016
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.05228141261101248,
+      "val_macro_f1": 0.9956065127106626,
+      "seconds": 102.54671583299978
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.04814394183796241,
+      "val_macro_f1": 0.9932016726981351,
+      "seconds": 102.12471195800026
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.04042394253021706,
+      "val_macro_f1": 0.9960072347439377,
+      "seconds": 101.96320737499991
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.036262948325493954,
+      "val_macro_f1": 0.995552017814062,
+      "seconds": 101.95362712499991
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.03833672489249818,
+      "val_macro_f1": 0.9986521532925785,
+      "seconds": 104.728045458
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.029071262904130327,
+      "val_macro_f1": 0.998142602384332,
+      "seconds": 103.4845896249999
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.02529505126574997,
+      "val_macro_f1": 0.9976246711243434,
+      "seconds": 101.88472095799989
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.02899506070485185,
+      "val_macro_f1": 0.9976266243453915,
+      "seconds": 101.42697045900013
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.027719277043921072,
+      "val_macro_f1": 0.9979540160645268,
+      "seconds": 101.39627224999958
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.023045597420175725,
+      "val_macro_f1": 0.9988145645257098,
+      "seconds": 101.36922429199967
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.020279040738842926,
+      "val_macro_f1": 0.9981985096257657,
+      "seconds": 101.389506042
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.022735883580047914,
+      "val_macro_f1": 0.9989824561403509,
+      "seconds": 101.50870824999993
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.020660076315944537,
+      "val_macro_f1": 0.9974269353756517,
+      "seconds": 101.41870633399958
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.021408953569824474,
+      "val_macro_f1": 0.9991591668876307,
+      "seconds": 102.34995779200017
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.019273316418273,
+      "val_macro_f1": 0.9967886094925825,
+      "seconds": 110.76272504100052
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.017025167031721408,
+      "val_macro_f1": 0.9986408172284854,
+      "seconds": 105.37797258299997
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.020020581878844444,
+      "val_macro_f1": 0.9986521532925785,
+      "seconds": 104.15179254199938
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.01678586937705453,
+      "val_macro_f1": 0.9974612284404651,
+      "seconds": 101.37984616700032
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.014996900904533183,
+      "val_macro_f1": 0.9984339200616923,
+      "seconds": 101.3367277920006
+    }
+  ],
+  "best_epoch": 20,
+  "best_val_macro_f1": 0.9991591668876307,
+  "epochs_run": 25,
+  "results": {
+    "test": {
+      "n": 2561,
+      "accuracy": 0.9964857477547833,
+      "macro_f1": 0.9960225556449014,
+      "per_class_accuracy": {
+        "Potato___Early_blight": 1.0,
+        "Potato___Late_blight": 0.9933333333333333,
+        "Tomato___Bacterial_spot": 1.0,
+        "Tomato___Early_blight": 0.9866666666666667,
+        "Tomato___Late_blight": 0.9929824561403509,
+        "Tomato___Leaf_Mold": 0.993006993006993,
+        "Tomato___Septoria_leaf_spot": 0.9924812030075187,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 0.9987562189054726,
+        "Tomato___Tomato_mosaic_virus": 1.0,
+        "Tomato___healthy": 1.0
+      },
+      "confusion_matrix": [
+        [
+          150,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          149,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          319,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          148,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          283,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          142,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          264,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          803,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          56,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          238
+        ]
+      ]
+    },
+    "field_test": {
+      "n": 601,
+      "accuracy": 0.26788685524126454,
+      "macro_f1": 0.19390450555581773,
+      "per_class_accuracy": {
+        "Potato___Early_blight": 0.5,
+        "Potato___Late_blight": 0.11688311688311688,
+        "Tomato___Bacterial_spot": 0.0,
+        "Tomato___Early_blight": 0.7627118644067796,
+        "Tomato___Late_blight": 0.5454545454545454,
+        "Tomato___Leaf_Mold": 0.06896551724137931,
+        "Tomato___Septoria_leaf_spot": 0.17757009345794392,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 0.16326530612244897,
+        "Tomato___Tomato_mosaic_virus": 0.06451612903225806,
+        "Tomato___healthy": 0.0
+      },
+      "confusion_matrix": [
+        [
+          26,
+          1,
+          1,
+          17,
+          6,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          25,
+          9,
+          0,
+          15,
+          26,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          24,
+          6,
+          1,
+          5,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          45,
+          7,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          0,
+          30,
+          48,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          9,
+          1,
+          0,
+          9,
+          27,
+          4,
+          6,
+          1,
+          0,
+          1
+        ],
+        [
+          18,
+          0,
+          2,
+          56,
+          11,
+          0,
+          19,
+          1,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          12,
+          3,
+          0,
+          13,
+          8,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          11,
+          8,
+          3,
+          3,
+          1,
+          2,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          6,
+          20,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "gap_in_domain_minus_field": {
+    "accuracy": 0.7285988925135187,
+    "macro_f1": 0.8021180500890837
+  },
+  "floors": {
+    "chance_accuracy": 0.1,
+    "majority_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "majority_accuracy_test": 0.3139398672393596,
+    "majority_accuracy_field_test": 0.08153078202995008
+  }
+}

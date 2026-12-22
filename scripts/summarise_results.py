@@ -210,6 +210,13 @@ def error_table(by_config: dict) -> list[str]:
     return lines
 
 
+def called_healthy(run: dict) -> float:
+    """Share of diseased field photos the model calls healthy."""
+    healthy = list(run["per_class"]).index("Tomato___healthy")
+    diseased = [row for i, row in enumerate(run["field_cm"]) if i != healthy]
+    return sum(row[healthy] for row in diseased) / sum(map(sum, diseased))
+
+
 def run_rows(by_config: dict) -> list[dict]:
     order = LADDER + [n for n in LABELS if n not in LADDER]
     return [r for name in order for r in by_config[name]]
@@ -290,6 +297,9 @@ def main() -> None:
         "recall is the per-class accuracy of Table 3. The wrong-prediction share is counted over all three seeds.",
         "",
         *error_table(by_config),
+        "",
+        "Diseased field photos called healthy: "
+        f"{pct([called_healthy(r) for r in by_config[FINAL_MODEL]])}% (mean ± SD over seeds 0–2).",
         "",
         "## Table 6: lab accuracy per class (%)",
         "",

@@ -103,6 +103,8 @@ Final model (EfficientNet-B0 with field fine-tune, 100 photos), PlantDoc field t
 | Tomato mosaic virus | 31 | 0.388 ± 0.066 | 0.247 ± 0.067 | 0.296 ± 0.043 | Tomato healthy (32%) |
 | Tomato healthy | 35 | 0.222 ± 0.021 | 0.752 ± 0.072 | 0.342 ± 0.020 | Tomato yellow leaf curl virus (10%) |
 
+Diseased field photos called healthy: 16.5 ± 3.0% (mean ± SD over seeds 0–2).
+
 ## Table 6: lab accuracy per class (%)
 
 Mean over seeds, PlantVillage lab test; the same models as Table 3. Shows where the field fine-tune loses lab accuracy.

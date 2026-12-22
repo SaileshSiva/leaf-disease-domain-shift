@@ -22,8 +22,8 @@ flowchart LR
         excl --> splits
         splits --> scsv[("data/splits/splits.csv<br/>train · val · test<br/>field_finetune · field_test")]
         raw --> cache
-        scsv --> cache["build_cache.py<br/>EXIF rotate, RGB,<br/>pad to square, 224 px"]
-        cache --> npy[("data/cache/<br/>split.npy + split.csv, cache.json")]
+        scsv --> cache["build_cache.py<br/>EXIF rotate, RGB,<br/>pad to square, 224 px<br/>(--size 160 for Ablation 4)"]
+        cache --> npy[("data/cache/<br/>split.npy + split.csv, cache.json<br/>data/cache_160/ for Ablation 4")]
         npy --> eda["notebooks/01_eda.ipynb"]
         imgs --> eda
         scsv --> eda
@@ -58,11 +58,14 @@ flowchart LR
         photo[/"a new leaf photo"/]:::manual --> app["predict.py · app.py (Gradio, local)<br/>same preprocessing as build_cache.py<br/>seed-0 field fine-tune best.pt"]
         runs --> app
         app --> out["top 3 classes<br/>+ Grad-CAM overlay"]
+        tcache[("data/cache/test, field_test")] --> cal
+        runs --> cal["calibration.py<br/>ECE, 15 bins<br/>lab-only and final model best.pt"]
+        cal --> calout[("results/calibration.md, .json<br/>results/figures/reliability.png")]
     end
 
     S1 == "data/cache/" ==> S2
     S2 == "results/runs/" ==> S3
-    S1 == "data/cache/field_test" ==> S3
+    S1 == "data/cache/test, field_test" ==> S3
 ```
 
 `docs/architecture.png` is rendered from this file with mermaid-cli 11.4.2:

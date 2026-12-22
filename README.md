@@ -61,6 +61,7 @@ python scripts/train.py configs/effnet_b0_finetune_aug.toml --seed 0     # sourc
 python scripts/train.py configs/effnet_b0_field_finetune.toml --seed 0   # headline row, ~4 min
 ```
 
+- `notebooks/02_colab_check.ipynb` runs the last two training steps on a Colab T4 GPU and compares them with the committed runs. Records of the 22 December check are in `results/colab_check/`: for seed 0, field accuracy 40.6% against 39.4% on the laptop, and lab accuracy 87.9% against 90.0%. That run used `c30a7bb` plus the letter-case fix in `download_data.py`, committed afterwards, so its `run.json` files show uncommitted changes.
 - `data/splits/splits.csv` should have SHA-256 `68f6de92…`, the `splits_csv_sha256` recorded in every committed `run.json`.
 - Each training command writes a new folder in `results/runs/`; compare its `metrics.json` with the committed folder of the same name and seed.
 - The field fine-tune starts from the source run's `best.pt`. Checkpoints are not committed, so in a fresh clone it uses the local rerun instead, and records that in `metrics.json` (`field_finetune.committed: false`).

@@ -102,3 +102,14 @@ Final model (EfficientNet-B0 with field fine-tune, 100 photos), PlantDoc field t
 | Tomato yellow leaf curl virus | 49 | 0.549 ± 0.048 | 0.735 ± 0.089 | 0.624 ± 0.015 | Tomato healthy (17%) |
 | Tomato mosaic virus | 31 | 0.388 ± 0.066 | 0.247 ± 0.067 | 0.296 ± 0.043 | Tomato healthy (32%) |
 | Tomato healthy | 35 | 0.222 ± 0.021 | 0.752 ± 0.072 | 0.342 ± 0.020 | Tomato yellow leaf curl virus (10%) |
+
+## Table 6: lab accuracy per class (%)
+
+Mean over seeds, PlantVillage lab test; the same models as Table 3. Shows where the field fine-tune loses lab accuracy.
+
+| Model | Potato early blight | Potato late blight | Tomato bacterial spot | Tomato early blight | Tomato late blight | Tomato leaf mold | Tomato septoria leaf spot | Tomato yellow leaf curl virus | Tomato mosaic virus | Tomato healthy |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A: colour histogram + SVM | 97.3 | 89.3 | 94.0 | 89.3 | 91.9 | 98.6 | 96.6 | 99.1 | 96.4 | 98.7 |
+| EfficientNet-B0 frozen, lr 1e-3 | 99.3 | 97.6 | 98.1 | 88.2 | 98.2 | 95.1 | 95.1 | 99.9 | 96.4 | 99.6 |
+| + augmentation | 100.0 | 99.8 | 99.9 | 99.3 | 99.9 | 100.0 | 99.7 | 99.9 | 100.0 | 100.0 |
+| + field fine-tune (100 photos) | 98.4 | 90.4 | 90.6 | 53.6 | 78.4 | 96.0 | 94.4 | 98.7 | 81.5 | 100.0 |

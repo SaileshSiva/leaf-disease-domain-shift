@@ -68,6 +68,7 @@ def load_runs() -> dict[str, list[dict]]:
             "field_f1": res["field_test"]["macro_f1"],
             "gap": res["test"]["accuracy"] - res["field_test"]["accuracy"],
             "per_class": res["field_test"]["per_class_accuracy"],
+            "lab_per_class": res["test"]["per_class_accuracy"],
             "top_share": max(predicted) / res["field_test"]["n"],
             "best_epoch": metrics.get("best_epoch"),
             "epochs_run": metrics.get("epochs_run"),
@@ -169,6 +170,17 @@ def per_class_table(by_config: dict) -> list[str]:
         runs = by_config[name]
         cells = [f"{statistics.mean(r['per_class'][c] for r in runs) * 100:.0f}" for c in classes]
         lines.append(f"| {LABELS[name]} | " + " | ".join(cells) + f" | {pct(col(runs, 'top_share'))} |")
+    return lines
+
+
+def lab_per_class_table(by_config: dict) -> list[str]:
+    classes = list(by_config["baseline_a"][0]["lab_per_class"])
+    lines = ["| Model | " + " | ".join(short(c) for c in classes) + " |",
+             "|---|" + "---|" * len(classes)]
+    for name in PER_CLASS:
+        runs = by_config[name]
+        cells = [f"{statistics.mean(r['lab_per_class'][c] for r in runs) * 100:.1f}" for c in classes]
+        lines.append(f"| {LABELS[name]} | " + " | ".join(cells) + " |")
     return lines
 
 
@@ -278,6 +290,13 @@ def main() -> None:
         "recall is the per-class accuracy of Table 3. The wrong-prediction share is counted over all three seeds.",
         "",
         *error_table(by_config),
+        "",
+        "## Table 6: lab accuracy per class (%)",
+        "",
+        "Mean over seeds, PlantVillage lab test; the same models as Table 3. Shows where the field fine-tune "
+        "loses lab accuracy.",
+        "",
+        *lab_per_class_table(by_config),
         "",
     ]
     OUT_MD.write_text("\n".join(md))

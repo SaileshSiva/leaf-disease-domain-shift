@@ -74,4 +74,4 @@ flowchart LR
 npx -y @mermaid-js/mermaid-cli@11.4.2 -i docs/architecture.md -o docs/architecture.png -s 3 -b white
 ```
 
-mermaid-cli names the output `architecture-1.png` (one per diagram); rename it to `architecture.png`.
+mermaid-cli names the output `architecture-1.png` (one per diagram); rename it to `architecture.png`. `scripts/make_figures.py` does both steps.

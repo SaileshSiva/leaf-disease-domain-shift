@@ -106,4 +106,6 @@ Ablations, change in field accuracy (first arm minus second, mean over 3 seeds):
 
 Full tables, caveats and per-class results: [results/results.md](results/results.md). Figures: [results/figures/](results/figures/). Regenerate the tables with `python scripts/summarise_results.py`.
 
+Regenerate every report figure with `python scripts/make_figures.py` (~1 min). It needs `data/`, Node.js for the diagram and the original checkpoints: the calibration script does not accept retrained models.
+
 Each run is a folder in `results/runs/` holding the config, log, `run.json` (commit, seed, versions) and `metrics.json`. The `config.toml` there is a byte copy of the config file, so seeds 1 and 2 show `seed = 0`; the seed actually used was passed with `--seed` and is in `run.json` and `metrics.json`. Model checkpoints are not committed.

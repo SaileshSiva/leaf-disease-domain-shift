@@ -119,6 +119,18 @@ def clone(spec: dict) -> None:
         shutil.rmtree(git_dir)
 
 
+def drop_case_twins(target: Path) -> None:
+    """Six PlantDoc file names differ from another only in upper/lower case. macOS keeps
+    the last of each pair and Linux keeps both, so remove the first to match."""
+    kept = {}
+    for path in sorted(p for p in target.rglob("*") if p.is_file()):
+        twin = kept.get(str(path).lower())
+        if twin:
+            print(f"[{target.name}] removing {twin.relative_to(target)}, same name as {path.name}")
+            twin.unlink()
+        kept[str(path).lower()] = path
+
+
 def report() -> None:
     print(f"\n{'dataset':<14}{'classes':>9}{'images':>10}{'size MB':>10}  path")
     for spec in DATASETS:
@@ -156,6 +168,7 @@ def main() -> None:
             print(f"[{spec['name']}] already present, skipping")
             continue
         clone(spec)
+        drop_case_twins(target)
 
     report()
 

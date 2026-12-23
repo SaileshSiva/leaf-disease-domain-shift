@@ -253,6 +253,8 @@ def main() -> None:
         "Values are mean ± sample standard deviation over seeds 0–2; Baseline A is one run (the linear SVM's "
         "objective has a single optimum, so the seed does not change the result). Gap = lab accuracy − field accuracy, in percentage points. "
         "Closed vs A = Baseline A's gap minus this gap, and its share of A's gap.",
+        "PlantVillage was split by photo, so most lab test photos share a leaf with training and lab accuracy is "
+        "probably too high (README, Split by leaf).",
         "",
         "## Table 1: the ladder",
         "",

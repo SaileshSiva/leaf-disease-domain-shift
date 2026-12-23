@@ -66,9 +66,10 @@ python scripts/train.py configs/effnet_b0_field_finetune.toml --seed 0   # headl
 ```
 
 - `notebooks/02_colab_check.ipynb` runs the last two training steps on a Colab T4 GPU and compares them with the committed runs. Records of the 22 December check are in `results/colab_check/`: for seed 0, field accuracy 40.6% against 39.4% on the laptop, and lab accuracy 87.9% against 90.0%. That run used `c30a7bb` plus the letter-case fix in `download_data.py`, committed afterwards, so its `run.json` files show uncommitted changes.
-- `data/splits/splits.csv` should have SHA-256 `68f6de92…`, the `splits_csv_sha256` recorded in every committed `run.json`.
+- `data/splits/splits.csv` should have SHA-256 `68f6de92…`, the `splits_csv_sha256` recorded in every `run.json` in `results/runs/`.
 - Each training command writes a new folder in `results/runs/`; compare its `metrics.json` with the committed folder of the same name and seed.
 - The field fine-tune starts from the source run's `best.pt`. Checkpoints are not committed, so in a fresh clone it uses the local rerun instead, and records that in `metrics.json` (`field_finetune.committed: false`).
+- Three models were also retrained on a split by leaf; see [Split by leaf](#split-by-leaf).
 - Every other config in `configs/` runs the same way, with `--seed 0`, `1` or `2`. `effnet_b0_finetune_aug_160.toml` (Ablation 4) first needs `python scripts/build_cache.py --size 160`, which writes `data/cache_160/` (1.3 GB, ~25 s).
 
 ## Inference app
@@ -88,7 +89,7 @@ Source and notes: [docs/architecture.md](docs/architecture.md).
 
 ## Results
 
-10 classes (tomato and potato). Lab test: PlantVillage, n = 2,561. Field test: PlantDoc, n = 601. Mean ± sample SD over seeds 0–2; Baseline A is one run. Gap = lab accuracy − field accuracy, in percentage points. Closed vs A = Baseline A's gap minus this gap, and its share of A's gap.
+10 classes (tomato and potato). Lab test: PlantVillage, n = 2,561. Field test: PlantDoc, n = 601. Mean ± sample SD over seeds 0–2; Baseline A is one run. Gap = lab accuracy − field accuracy, in percentage points. Most lab test photos share a leaf with training, so lab accuracy is probably too high: by 1 to 3 points in the three models retrained on a [split by leaf](#split-by-leaf) (seed 0). Closed vs A = Baseline A's gap minus this gap, and its share of A's gap.
 
 | Rung | Seeds | Lab acc (%) | Lab F1 | Field acc (%) | Field F1 | Gap (points) | Closed vs A |
 |---|---|---|---|---|---|---|---|
@@ -114,6 +115,24 @@ Full tables, caveats and per-class results: [results/results.md](results/results
 Regenerate every report figure with `python scripts/make_figures.py` (~1 min). It needs `data/`, Node.js for the diagram and the original checkpoints: the calibration script does not accept retrained models.
 
 Each run is a folder in `results/runs/` holding the config, log, `run.json` (commit, seed, versions) and `metrics.json`. The `config.toml` there is a byte copy of the config file, so seeds 1 and 2 show `seed = 0`; the seed actually used was passed with `--seed` and is in `run.json` and `metrics.json`. Model checkpoints are not committed.
+
+### Split by leaf
+
+The PlantVillage split is by photo, not by leaf. At least 1,707 of the 2,561 lab test photos (67%) show a leaf that is also in training. Three models were retrained with seed 0 on a split that keeps each identified leaf on one side:
+
+| Model | Lab acc, by photo (%) | Lab acc, by leaf (%) | Field acc, by photo (%) | Field acc, by leaf (%) |
+|---|---|---|---|---|
+| A: colour histogram + SVM | 96.0 | 92.7 | 16.0 | 16.0 |
+| + augmentation | 99.9 | 99.0 | 29.1 | 29.1 |
+| + field fine-tune | 90.3 | 87.7 | 39.4 | 40.4 |
+
+Lab accuracy here covers nine classes. Mosaic virus has no leaf identifiers, so it is absent from this split's validation and lab test, and the lab macro F1 in these records is not comparable with the main results. The mix of lab test photos also changed, so shared leaves may not explain the whole drop. Records are in `results/leaf_split_check/`.
+
+`python scripts/leaf_split_check.py` prints the counts, and `--write` saves the split as `data/splits_by_leaf/splits.csv` (SHA-256 `d1fcd2bf…`). To repeat the training, use a separate clone with its own virtual environment (see [Setup](#setup)):
+
+1. Run `download_data.py`, `audit_data.py`, `make_splits.py` and `leaf_split_check.py --write`.
+2. Copy `data/splits_by_leaf/splits.csv` over `data/splits/splits.csv`.
+3. Run `build_cache.py` and the three training commands under [Reproduce](#reproduce).
 
 ## References
 

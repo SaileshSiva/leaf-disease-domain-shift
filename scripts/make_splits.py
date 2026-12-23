@@ -24,9 +24,10 @@ Leakage defences, each asserted before anything is written:
       which includes crops the hash cannot see. A crop shows the same leaf, so
       keeping both would count one leaf twice in the field score.
     - No path, MD5 or group appears in more than one split.
-PlantVillage gets exact-duplicate removal only: its near-duplicates are repeat
-photographs of the same leaf, which cannot be grouped without leaf IDs the
-dataset does not provide. That is a stated limitation, not an oversight.
+PlantVillage gets exact-duplicate removal only. Repeat photographs of the same
+leaf are not grouped: the dataset supplies leaf identifiers (leaf-map.json) for
+most of these images, but this split does not use them. The report states this
+as a limitation.
 """
 from __future__ import annotations
 

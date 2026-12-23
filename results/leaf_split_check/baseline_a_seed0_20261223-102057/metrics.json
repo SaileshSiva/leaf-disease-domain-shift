@@ -1,0 +1,331 @@
+{
+  "model": "Baseline A: colour histogram + linear SVM",
+  "features": "joint HSV histogram, 8x8x8 = 512 bins, padding excluded, square-rooted (Hellinger)",
+  "seed": 0,
+  "C_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "tuning": [
+    {
+      "C": 0.01,
+      "val_macro_f1": 0.6313059265401065,
+      "converged": true
+    },
+    {
+      "C": 0.1,
+      "val_macro_f1": 0.7702691520901961,
+      "converged": true
+    },
+    {
+      "C": 1.0,
+      "val_macro_f1": 0.8979177856385598,
+      "converged": true
+    },
+    {
+      "C": 10.0,
+      "val_macro_f1": 0.9179309884122129,
+      "converged": true
+    },
+    {
+      "C": 100.0,
+      "val_macro_f1": 0.9187117572733565,
+      "converged": true
+    }
+  ],
+  "chosen_C": 100.0,
+  "converged": true,
+  "results": {
+    "test": {
+      "n": 2491,
+      "accuracy": 0.9269369731031715,
+      "macro_f1": 0.8189743384912557,
+      "per_class_accuracy": {
+        "Potato___Early_blight": 0.972972972972973,
+        "Potato___Late_blight": 0.8513513513513513,
+        "Tomato___Bacterial_spot": 0.9341692789968652,
+        "Tomato___Early_blight": 0.8716216216216216,
+        "Tomato___Late_blight": 0.7640845070422535,
+        "Tomato___Leaf_Mold": 1.0,
+        "Tomato___Septoria_leaf_spot": 0.9015151515151515,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 0.972636815920398,
+        "Tomato___Tomato_mosaic_virus": 0.0,
+        "Tomato___healthy": 0.9957627118644068
+      },
+      "confusion_matrix": [
+        [
+          144,
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          126,
+          2,
+          6,
+          4,
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          298,
+          1,
+          4,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          129,
+          10,
+          0,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          6,
+          22,
+          0,
+          19,
+          217,
+          11,
+          8,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          140,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          2,
+          0,
+          7,
+          7,
+          0,
+          238,
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          8,
+          5,
+          6,
+          1,
+          0,
+          782,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          235
+        ]
+      ]
+    },
+    "field_test": {
+      "n": 601,
+      "accuracy": 0.15973377703826955,
+      "macro_f1": 0.10817921275868274,
+      "per_class_accuracy": {
+        "Potato___Early_blight": 0.038461538461538464,
+        "Potato___Late_blight": 0.03896103896103896,
+        "Tomato___Bacterial_spot": 0.06666666666666667,
+        "Tomato___Early_blight": 0.23728813559322035,
+        "Tomato___Late_blight": 0.3522727272727273,
+        "Tomato___Leaf_Mold": 0.0,
+        "Tomato___Septoria_leaf_spot": 0.19626168224299065,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 0.4489795918367347,
+        "Tomato___Tomato_mosaic_virus": 0.0,
+        "Tomato___healthy": 0.0
+      },
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          9,
+          5,
+          20,
+          0,
+          6,
+          6,
+          3,
+          0
+        ],
+        [
+          9,
+          3,
+          0,
+          7,
+          30,
+          1,
+          11,
+          13,
+          2,
+          1
+        ],
+        [
+          4,
+          5,
+          3,
+          4,
+          16,
+          0,
+          4,
+          9,
+          0,
+          0
+        ],
+        [
+          10,
+          2,
+          5,
+          14,
+          16,
+          0,
+          3,
+          8,
+          1,
+          0
+        ],
+        [
+          7,
+          1,
+          1,
+          14,
+          31,
+          1,
+          7,
+          24,
+          2,
+          0
+        ],
+        [
+          11,
+          3,
+          1,
+          9,
+          11,
+          0,
+          10,
+          10,
+          1,
+          2
+        ],
+        [
+          14,
+          0,
+          12,
+          22,
+          22,
+          0,
+          21,
+          14,
+          1,
+          1
+        ],
+        [
+          6,
+          0,
+          2,
+          3,
+          8,
+          0,
+          7,
+          22,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          8,
+          10,
+          0,
+          1,
+          9,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          1,
+          9,
+          0,
+          1,
+          17,
+          4,
+          0
+        ]
+      ]
+    }
+  },
+  "gap_in_domain_minus_field": {
+    "accuracy": 0.767203196064902,
+    "macro_f1": 0.710795125732573
+  },
+  "floors": {
+    "chance_accuracy": 0.1,
+    "majority_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "majority_accuracy_test": 0.3227619429947812,
+    "majority_accuracy_field_test": 0.08153078202995008
+  }
+}

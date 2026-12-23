@@ -1,0 +1,97 @@
+run folder: results/runs/baseline_a_seed0_20261223-102057
+features extracted in 30 s: train 12086, val 2488, test 2491, field_test 601
+
+tuning C on val (macro F1)
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: divide by zero encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: overflow encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+  C=0.01    val macro F1 0.6313
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: divide by zero encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: overflow encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+  C=0.1     val macro F1 0.7703
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: divide by zero encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: overflow encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+  C=1       val macro F1 0.8979
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: divide by zero encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: overflow encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+  C=10      val macro F1 0.9179
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: divide by zero encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: overflow encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+  C=100     val macro F1 0.9187
+chosen C = 100
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: divide by zero encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: overflow encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: divide by zero encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: overflow encountered in matmul
+  ret = a @ b
+/Users/saileshsivakumaran/Personal/MDS&AI 2026/Capstone Project/leaf-disease-domain-shift/.venv/lib/python3.12/site-packages/sklearn/utils/extmath.py:229: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+
+                        accuracy  macro F1
+test                      0.9269    0.8190
+field_test                0.1597    0.1082
+gap (lab - field)         0.7672    0.7108
+
+floors: chance 0.10; always 'Tomato___Tomato_Yellow_Leaf_Curl_Virus' test 0.3228, field_test 0.0815
+
+per-class accuracy
+  Potato___Early_blight                    lab 0.973   field 0.038
+  Potato___Late_blight                     lab 0.851   field 0.039
+  Tomato___Bacterial_spot                  lab 0.934   field 0.067
+  Tomato___Early_blight                    lab 0.872   field 0.237
+  Tomato___Late_blight                     lab 0.764   field 0.352
+  Tomato___Leaf_Mold                       lab 1.000   field 0.000
+  Tomato___Septoria_leaf_spot              lab 0.902   field 0.196
+  Tomato___Tomato_Yellow_Leaf_Curl_Virus   lab 0.973   field 0.449
+  Tomato___Tomato_mosaic_virus             lab 0.000   field 0.000
+  Tomato___healthy                         lab 0.996   field 0.000
+
+confusion matrix, test (rows = true class, columns = predicted)
+                  0     1     2     3     4     5     6     7     8     9
+0 P:Early_blig  144     2     0     1     1     0     0     0     0     0
+1 P:Late_bligh    2   126     2     6     4     0     4     4     0     0
+2 T:Bacterial_    0     1   298     1     4     0     0    15     0     0
+3 T:Early_blig    3     1     0   129    10     0     1     4     0     0
+4 T:Late_bligh    6    22     0    19   217    11     8     1     0     0
+5 T:Leaf_Mold     0     0     0     0     0   140     0     0     0     0
+6 T:Septoria_l    7     2     0     7     7     0   238     0     3     0
+7 T:Tomato_Yel    2     0     8     5     6     1     0   782     0     0
+8 T:Tomato_mos    0     0     0     0     0     0     0     0     0     0
+9 T:healthy       0     0     0     0     1     0     0     0     0   235
+
+confusion matrix, field_test (rows = true class, columns = predicted)
+                  0     1     2     3     4     5     6     7     8     9
+0 P:Early_blig    2     1     9     5    20     0     6     6     3     0
+1 P:Late_bligh    9     3     0     7    30     1    11    13     2     1
+2 T:Bacterial_    4     5     3     4    16     0     4     9     0     0
+3 T:Early_blig   10     2     5    14    16     0     3     8     1     0
+4 T:Late_bligh    7     1     1    14    31     1     7    24     2     0
+5 T:Leaf_Mold    11     3     1     9    11     0    10    10     1     2
+6 T:Septoria_l   14     0    12    22    22     0    21    14     1     1
+7 T:Tomato_Yel    6     0     2     3     8     0     7    22     1     0
+8 T:Tomato_mos    1     1     1     8    10     0     1     9     0     0
+9 T:healthy       2     0     1     1     9     0     1    17     4     0

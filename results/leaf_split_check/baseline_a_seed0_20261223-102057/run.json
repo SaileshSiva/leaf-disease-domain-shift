@@ -1,0 +1,37 @@
+{
+  "name": "baseline_a",
+  "seed": 0,
+  "config": {
+    "name": "baseline_a",
+    "seed": 0,
+    "model": {
+      "type": "svm",
+      "C_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "max_iter": 20000
+    }
+  },
+  "command": "python scripts/train.py configs/baseline_a.toml --seed 0",
+  "started": "2026-12-23T10:20:57+05:30",
+  "git_commit": "60aebdf0d1f902cc7a7cd74aadb70993c7b5f3f5",
+  "git_uncommitted_changes": false,
+  "splits_csv_sha256": "d1fcd2bfa16c973efdb46a5cb2ef22466a3d93580c8e63ca9766d1c9fd26da9a",
+  "python": "3.12.15",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "Pillow": "11.0.0",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1",
+    "torchvision": "0.29.2"
+  },
+  "status": "finished",
+  "finished": "2026-12-23T10:21:30+05:30",
+  "duration_s": 33.7
+}

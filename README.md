@@ -8,6 +8,8 @@ Leaf disease classifiers trained on PlantVillage report accuracies above 99%, bu
 
 This project measures that lab-to-field gap on a fixed set of tomato and potato disease classes, and tests which training decisions close the most of it.
 
+The baseline scores 16.0% on field photos. The final model, an EfficientNet-B0 trained with augmentation and then fine-tuned on 100 field photos, scores 39.4%, still 52.0 points below its lab accuracy. See [Results](#results).
+
 ## Status
 
 | | |
@@ -18,12 +20,12 @@ This project measures that lab-to-field gap on a fixed set of tomato and potato 
 
 ## Data
 
-| Dataset | Role | Source |
-|---|---|---|
-| PlantVillage | Training, validation, in-domain test | [spMohanty/PlantVillage-Dataset](https://github.com/spMohanty/PlantVillage-Dataset) |
-| PlantDoc | Out-of-domain (field) test, plus a 100-photo fine-tuning slice (10 per class) | [pratikkayal/PlantDoc-Dataset](https://github.com/pratikkayal/PlantDoc-Dataset) |
+| Dataset | Role | Source | Licence |
+|---|---|---|---|
+| PlantVillage (Hughes and Salathé, 2015; Mohanty et al., 2016) | Training, validation, in-domain test | [spMohanty/PlantVillage-Dataset](https://github.com/spMohanty/PlantVillage-Dataset) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), stated in its `README_HF.md` |
+| PlantDoc (Singh et al., 2020) | Out-of-domain (field) test, plus a 100-photo fine-tuning slice (10 per class) | [pratikkayal/PlantDoc-Dataset](https://github.com/pratikkayal/PlantDoc-Dataset) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-Neither dataset is committed to this repository.
+Neither dataset is committed to this repository. A small sample of photos from both appears, resized (field photos also padded), in `results/figures/eda/lab_vs_field_samples.png` and `notebooks/01_eda.ipynb`, and PlantDoc photos with Grad-CAM overlays in `results/figures/gradcam_field.png`. They stay under the licences above. PlantDoc's photos were collected from the web and some carry stock-agency or copyright marks, so its licence may not cover every photo.
 
 ## Pretrained weights
 
@@ -32,14 +34,16 @@ Neither dataset is committed to this repository.
 | EfficientNet-B0 (Tan and Le, 2019) | ImageNet-1K, `EfficientNet_B0_Weights.IMAGENET1K_V1` | [torchvision](https://pytorch.org/vision/stable/models/efficientnet.html); downloaded on first use (20.5 MB) |
 | ResNet-50 (He, Zhang, Ren and Sun, 2016) | ImageNet-1K, `ResNet50_Weights.IMAGENET1K_V1` | [torchvision](https://pytorch.org/vision/stable/models/resnet.html); downloaded on first use (97.8 MB) |
 
+torchvision's code is BSD 3-Clause. Its README gives no separate licence for these weights and says pretrained models may carry terms from the data they were trained on, here ImageNet.
+
 ## Methods from other work
 
-- **Grad-CAM** (`leafshift/gradcam.py`, `scripts/gradcam_overlays.py`): Selvaraju, Cogswell, Das, Vedantam, Parikh and Batra (2020), *Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization*, International Journal of Computer Vision 128(2), 336–359, doi:10.1007/s11263-019-01228-7.
-- **Expected calibration error and reliability diagrams** (`scripts/calibration.py`, 15 equal-width bins): Guo, Pleiss, Sun and Weinberger (2017), *On Calibration of Modern Neural Networks*, Proceedings of the 34th International Conference on Machine Learning, PMLR 70:1321–1330.
+- **Grad-CAM** (`leafshift/gradcam.py`, `scripts/gradcam_overlays.py`): Selvaraju et al. (2020).
+- **Expected calibration error and reliability diagrams** (`scripts/calibration.py`, 15 equal-width bins): Guo et al. (2017).
 
 ## Setup
 
-Needs Python 3.10 or later (developed on 3.12.15). On macOS, `/usr/bin/python3` is 3.9 and too old; use e.g. Homebrew's `python3.12`.
+Needs Python 3.11 or later (developed on 3.12.15). On macOS, `/usr/bin/python3` is 3.9 and too old; use e.g. Homebrew's `python3.12`.
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
@@ -110,3 +114,17 @@ Full tables, caveats and per-class results: [results/results.md](results/results
 Regenerate every report figure with `python scripts/make_figures.py` (~1 min). It needs `data/`, Node.js for the diagram and the original checkpoints: the calibration script does not accept retrained models.
 
 Each run is a folder in `results/runs/` holding the config, log, `run.json` (commit, seed, versions) and `metrics.json`. The `config.toml` there is a byte copy of the config file, so seeds 1 and 2 show `seed = 0`; the seed actually used was passed with `--seed` and is in `run.json` and `metrics.json`. Model checkpoints are not committed.
+
+## References
+
+- Guo, C., Pleiss, G., Sun, Y. and Weinberger, K.Q. (2017). On calibration of modern neural networks. *ICML 2017*, PMLR 70, 1321–1330.
+- He, K., Zhang, X., Ren, S. and Sun, J. (2016). Deep residual learning for image recognition. *CVPR 2016*, 770–778. doi:10.1109/CVPR.2016.90
+- Hughes, D.P. and Salathé, M. (2015). An open access repository of images on plant health to enable the development of mobile disease diagnostics. arXiv:1511.08060
+- Mohanty, S.P., Hughes, D.P. and Salathé, M. (2016). Using deep learning for image-based plant disease detection. *Frontiers in Plant Science*, 7, 1419. doi:10.3389/fpls.2016.01419
+- Selvaraju, R.R., Cogswell, M., Das, A., Vedantam, R., Parikh, D. and Batra, D. (2020). Grad-CAM: visual explanations from deep networks via gradient-based localization. *International Journal of Computer Vision*, 128(2), 336–359. doi:10.1007/s11263-019-01228-7
+- Singh, D., Jain, N., Jain, P., Kayal, P., Kumawat, S. and Batra, N. (2020). PlantDoc: a dataset for visual plant disease detection. *CoDS-COMAD 2020*, 249–253. doi:10.1145/3371158.3371196
+- Tan, M. and Le, Q. (2019). EfficientNet: rethinking model scaling for convolutional neural networks. *ICML 2019*, PMLR 97, 6105–6114.
+
+Built with [PyTorch](https://pytorch.org/), [torchvision](https://github.com/pytorch/vision), [scikit-learn](https://scikit-learn.org/), [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [Pillow](https://python-pillow.github.io/), [matplotlib](https://matplotlib.org/), [tqdm](https://tqdm.github.io/), [JupyterLab](https://jupyter.org/), [nbconvert](https://nbconvert.readthedocs.io/) and [Gradio](https://www.gradio.app/). Versions are in `requirements.txt`.
+
+This is coursework, and no licence is given for the code.

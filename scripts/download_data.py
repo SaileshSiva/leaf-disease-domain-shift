@@ -9,11 +9,9 @@ test split. PlantDoc supplies the field images used as the out-of-domain test.
 Neither is committed; data/ is git-ignored and this script recreates it.
 
 Licence position, recorded because the report has to state it accurately:
-  PlantVillage  No licence file and no licence statement in its README. It ships
-                a CITATION.cff asking that the paper be cited
+  PlantVillage  CC-BY-SA-3.0, declared in README_HF.md. No LICENSE file. Its
+                CITATION.cff asks that the paper be cited
                 (Mohanty, Hughes and Salathe 2016, doi 10.3389/fpls.2016.01419).
-                Treat it as publicly distributed for research with a citation
-                request, not as explicitly licensed.
   PlantDoc      CC-BY-4.0, declared in LICENSE.txt.
 
 Only the standard library is used, so this runs before anything is installed.
